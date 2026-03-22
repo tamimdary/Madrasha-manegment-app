@@ -328,6 +328,11 @@ table tr:hover td{background:var(--n9)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .ov.on{display:flex}
 .modal{background:#fff;border-radius:var(--r4) var(--r4) 0 0;width:100%;max-width:580px;max-height:92vh;overflow-y:auto;animation:msu .28s cubic-bezier(.16,1,.3,1)}
+@media(min-width:640px){
+  .ov{align-items:center}
+  .modal{border-radius:var(--r4);max-height:88vh;animation:msc .25s cubic-bezier(.16,1,.3,1)}
+}
+@keyframes msc{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes msu{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .mh2{padding:18px 20px 14px;border-bottom:1px solid var(--n7);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1}
 .mht{font-size:15.5px;font-weight:700;color:var(--n1)}
@@ -351,8 +356,8 @@ table tr:hover td{background:var(--n9)}
 .toast.ok{background:var(--p1)}.toast.err{background:var(--red)}
 
 /* BOTTOM NAV */
-.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--n7);padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
-.bni{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 10px;cursor:pointer;color:var(--n5);font-size:10px;font-weight:500;min-width:52px;transition:color .15s}
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--n7);padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.06)}.bnav-inner{display:flex;flex-direction:row;justify-content:space-around;align-items:center;width:100%}
+.bni{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 4px;cursor:pointer;color:var(--n5);font-size:10px;font-weight:500;flex:1;min-width:0;transition:color .15s}
 .bni .bico{font-size:20px}
 .bni.on{color:var(--p2)}
 .sbo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
@@ -365,7 +370,7 @@ table tr:hover td{background:var(--n9)}
 @media(max-width:900px){.kpig{grid-template-columns:repeat(2,1fr)}.qag{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:768px){
   .sb{transform:translateX(-100%)}.sb.on{transform:translateX(0)}
-  .mn{margin-left:0}.tmn{display:flex}.bnav{display:block}
+  .mn{margin-left:0}.tmn{display:flex}.bnav{display:flex}
   .pg{padding:14px 14px 74px}.statrow{grid-template-columns:repeat(2,1fr);gap:10px}
   .qag{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr}.g3l{grid-template-columns:1fr}
   .feesm{grid-template-columns:repeat(2,1fr)}.tbd{display:none}
@@ -390,6 +395,9 @@ table tr:hover td{background:var(--n9)}
 }
 
 /* ── ট্যাব (768px+) ── */
+@media(min-width:640px){
+  .mod{align-items:center!important}
+  }
 @media(min-width:768px){
   .stg{grid-template-columns:repeat(3,1fr)!important}
   .kpig{grid-template-columns:repeat(4,1fr)!important}
@@ -430,9 +438,9 @@ table tr:hover td{background:var(--n9)}
   .sbo{display:none!important}
   .mn{
     margin-left:240px!important;
-    background:#f0f4f0;
+    background:var(--n9);
   }
-  .tmn{opacity:.3;pointer-events:none}
+  .tmn{display:none!important}
   .pg{padding:22px 28px!important}
   .stg{grid-template-columns:repeat(4,1fr)!important}
   .kpig{grid-template-columns:repeat(4,1fr)!important}
@@ -995,123 +1003,158 @@ table tr:hover td{background:var(--n9)}
 
   <!-- SETTINGS -->
   <div class="pg" id="pg-settings">
-   <!-- মাদ্রাসার তথ্য -->
-   <div style="background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #e2e8f0;margin-bottom:14px">
-    <div style="font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px">🏫 মাদ্রাসার তথ্য</div>
-    <!-- Logo upload -->
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f1f5f9">
-     <div id="madrasaLogoPreview" onclick="document.getElementById('madrasaLogoInput').click()" style="width:64px;height:64px;border-radius:14px;background:#f0fdf4;border:2px dashed #86efac;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;overflow:hidden;flex-shrink:0">🕌</div>
+
+   <!-- ══ মাদ্রাসার তথ্য ══ -->
+   <div style="background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e8f0e8;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #f0fdf4;padding-bottom:10px">🏫 মাদ্রাসার তথ্য</div>
+    <!-- লোগো -->
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #f1f5f9">
+     <div id="madrasaLogoPreview" onclick="document.getElementById('madrasaLogoInput').click()" style="width:60px;height:60px;border-radius:14px;background:#f0fdf4;border:2px dashed #86efac;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;overflow:hidden;flex-shrink:0">🕌</div>
      <input type="file" id="madrasaLogoInput" accept="image/*" style="display:none" onchange="previewMadrasaLogo(this)">
      <div>
-      <div style="font-size:13.5px;font-weight:600;color:#0f172a" id="stnm">মাদ্রাসা ম্যানেজমেন্ট</div>
-      <div style="font-size:11.5px;color:#64748b;margin-top:2px">লোগো পরিবর্তন করতে ট্যাপ করুন</div>
+      <div style="font-size:13px;font-weight:600;color:#0f172a" id="stnm">মাদ্রাসা ম্যানেজমেন্ট</div>
+      <div style="font-size:11.5px;color:#64748b;margin-top:3px">📷 লোগো পরিবর্তন করতে ট্যাপ করুন</div>
      </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-     <div style="background:#f8fafc;border-radius:10px;padding:11px;cursor:pointer" onclick="openSet('nm')">
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:3px">মাদ্রাসার নাম</div>
-      <div style="font-size:13px;font-weight:600;color:#0f172a" id="stnm">—</div>
-      <div style="font-size:10px;color:#0d5c2e;margin-top:2px">✏️ পরিবর্তন</div>
+    <!-- তথ্য সারি -->
+    <div style="display:flex;flex-direction:column;gap:1px;background:#f1f5f9;border-radius:12px;overflow:hidden">
+     <div onclick="openSet('nm')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:11px;color:#94a3b8;margin-bottom:2px">মাদ্রাসার নাম</div><div style="font-size:13.5px;font-weight:600;color:#0f172a" id="st-nm">—</div></div>
+      <span style="color:#0a6b38;font-size:14px">›</span>
      </div>
-     <div style="background:#f8fafc;border-radius:10px;padding:11px;cursor:pointer" onclick="openSet('phone')">
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:3px">ফোন নম্বর</div>
-      <div style="font-size:13px;font-weight:600;color:#0f172a" id="stphone">—</div>
-      <div style="font-size:10px;color:#0d5c2e;margin-top:2px">✏️ পরিবর্তন</div>
+     <div onclick="openSet('phone')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:11px;color:#94a3b8;margin-bottom:2px">ফোন নম্বর</div><div style="font-size:13.5px;font-weight:600;color:#0f172a" id="st-phone">সেট করা নেই</div></div>
+      <span style="color:#0a6b38;font-size:14px">›</span>
      </div>
-     <div style="background:#f8fafc;border-radius:10px;padding:11px;cursor:pointer" onclick="openSet('email')">
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:3px">ইমেইল</div>
-      <div style="font-size:13px;font-weight:600;color:#0f172a" id="stemail">—</div>
-      <div style="font-size:10px;color:#0d5c2e;margin-top:2px">✏️ পরিবর্তন</div>
+     <div onclick="openSet('email')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:11px;color:#94a3b8;margin-bottom:2px">ইমেইল</div><div style="font-size:13.5px;font-weight:600;color:#0f172a" id="st-email">সেট করা নেই</div></div>
+      <span style="color:#0a6b38;font-size:14px">›</span>
      </div>
-     <div style="background:#f8fafc;border-radius:10px;padding:11px;cursor:pointer" onclick="openSet('address')">
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:3px">ঠিকানা</div>
-      <div style="font-size:13px;font-weight:600;color:#0f172a" id="staddress">—</div>
-      <div style="font-size:10px;color:#0d5c2e;margin-top:2px">✏️ পরিবর্তন</div>
+     <div onclick="openSet('address')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:11px;color:#94a3b8;margin-bottom:2px">ঠিকানা</div><div style="font-size:13.5px;font-weight:600;color:#0f172a" id="st-address">সেট করা নেই</div></div>
+      <span style="color:#0a6b38;font-size:14px">›</span>
      </div>
-     <div style="background:#f8fafc;border-radius:10px;padding:11px;cursor:pointer" onclick="openSet('pfx')">
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:3px">দাখেলা প্রিফিক্স</div>
-      <div style="font-size:13px;font-weight:600;color:#0f172a" id="stpx">—</div>
-      <div style="font-size:10px;color:#0d5c2e;margin-top:2px">✏️ পরিবর্তন</div>
+     <div onclick="openSet('pfx')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:11px;color:#94a3b8;margin-bottom:2px">দাখেলা প্রিফিক্স</div><div style="font-size:13.5px;font-weight:600;color:#0f172a" id="st-pfx">MQ</div></div>
+      <span style="color:#0a6b38;font-size:14px">›</span>
      </div>
-     <div style="background:#f8fafc;border-radius:10px;padding:11px;cursor:pointer" onclick="openSet('yr')">
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:3px">বর্তমান বছর</div>
-      <div style="font-size:13px;font-weight:600;color:#0f172a" id="styr">—</div>
-      <div style="font-size:10px;color:#0d5c2e;margin-top:2px">✏️ পরিবর্তন</div>
+     <div onclick="openSet('yr')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:11px;color:#94a3b8;margin-bottom:2px">বর্তমান বছর</div><div style="font-size:13.5px;font-weight:600;color:#0f172a" id="st-yr">2026</div></div>
+      <span style="color:#0a6b38;font-size:14px">›</span>
      </div>
-    </div>
-   <!-- পাসওয়ার্ড -->
-   <div style="background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #e2e8f0;margin-bottom:14px">
-    <div style="font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px">🔐 পাসওয়ার্ড পরিবর্তন</div>
-    ${['মুহতামিম','শিক্ষক','হিসাবরক্ষক','বোর্ডিং'].map(r=>`
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9">
-     <div><div style="font-size:13.5px;font-weight:600;color:#0f172a">${r}</div><div style="font-size:11.5px;color:#64748b">${r==='মুহতামিম'?'সর্বোচ্চ অ্যাক্সেস':'সীমিত অ্যাক্সেস'}</div></div>
-     <button class="setbtn" onclick="openPwChange('${r}')">পরিবর্তন</button>
-    </div>`).join('')}
-    <div style="margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9">
-     <div style="font-size:13px;font-weight:600;color:#0f172a;margin-bottom:8px">👨‍👩‍👦 অভিভাবক পাসওয়ার্ড</div>
-     <button class="setbtn" style="width:100%;padding:10px" onclick="openParPw()">অভিভাবকের পাসওয়ার্ড তৈরি/পরিবর্তন</button>
     </div>
    </div>
-   <!-- বিভাগ ও জামাত -->
-   <div style="background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #e2e8f0;margin-bottom:14px">
-    <div style="font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px">📚 বিভাগ ও জামাত</div>
-    <button class="setbtn" style="width:100%;padding:11px" onclick="openDivMgmt()">বিভাগ ও জামাত ব্যবস্থাপনা</button>
+
+   <!-- ══ পাসওয়ার্ড পরিবর্তন ══ -->
+   <div style="background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e8f0e8;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #f0fdf4;padding-bottom:10px">🔐 পাসওয়ার্ড পরিবর্তন</div>
+    <div style="display:flex;flex-direction:column;gap:1px;background:#f1f5f9;border-radius:12px;overflow:hidden;margin-bottom:10px">
+     <div onclick="openPwChange('মুহতামিম')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:13.5px;font-weight:600;color:#0f172a">মুহতামিম</div><div style="font-size:11.5px;color:#64748b">সর্বোচ্চ অ্যাক্সেস</div></div>
+      <span style="background:#f0fdf4;color:#0a6b38;padding:4px 12px;border-radius:8px;font-size:12px;font-weight:600">পরিবর্তন</span>
+     </div>
+     <div onclick="openPwChange('শিক্ষক')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:13.5px;font-weight:600;color:#0f172a">শিক্ষক</div><div style="font-size:11.5px;color:#64748b">একাডেমিক অ্যাক্সেস</div></div>
+      <span style="background:#f0fdf4;color:#0a6b38;padding:4px 12px;border-radius:8px;font-size:12px;font-weight:600">পরিবর্তন</span>
+     </div>
+     <div onclick="openPwChange('হিসাবরক্ষক')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:13.5px;font-weight:600;color:#0f172a">হিসাবরক্ষক</div><div style="font-size:11.5px;color:#64748b">হিসাব অ্যাক্সেস</div></div>
+      <span style="background:#f0fdf4;color:#0a6b38;padding:4px 12px;border-radius:8px;font-size:12px;font-weight:600">পরিবর্তন</span>
+     </div>
+     <div onclick="openPwChange('বোর্ডিং')" style="background:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:13.5px;font-weight:600;color:#0f172a">বোর্ডিং ম্যানেজার</div><div style="font-size:11.5px;color:#64748b">বোর্ডিং অ্যাক্সেস</div></div>
+      <span style="background:#f0fdf4;color:#0a6b38;padding:4px 12px;border-radius:8px;font-size:12px;font-weight:600">পরিবর্তন</span>
+     </div>
+    </div>
+    <div onclick="openParPw()" style="background:#f0fdf4;border:1px solid #86efac;padding:13px 15px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+     <div><div style="font-size:13.5px;font-weight:600;color:#064e29">👨‍👩‍👦 অভিভাবক পাসওয়ার্ড</div><div style="font-size:11.5px;color:#4a7c59">ছাত্রভিত্তিক পাসওয়ার্ড সেট করুন</div></div>
+     <span style="color:#0a6b38;font-size:14px">›</span>
+    </div>
    </div>
-   <!-- রশিদ বহি -->
-   <div style="background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #e2e8f0;margin-bottom:14px">
-    <div style="font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px">📒 রশিদ বহি</div>
+
+   <!-- ══ বিভাগ ও জামাত ══ -->
+   <div style="background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e8f0e8;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #f0fdf4;padding-bottom:10px">📚 বিভাগ ও জামাত</div>
+    <div onclick="openDivMgmt()" style="background:#f8fafc;border:1px solid #e2e8f0;padding:14px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+     <div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">📋</span><div><div style="font-size:13.5px;font-weight:600;color:#0f172a">বিভাগ ও জামাত ব্যবস্থাপনা</div><div style="font-size:11.5px;color:#64748b">যোগ, সম্পাদনা, মুছুন</div></div></div>
+     <span style="color:#0a6b38;font-size:14px">›</span>
+    </div>
+   </div>
+
+   <!-- ══ রশিদ বহি ══ -->
+   <div style="background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e8f0e8;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #f0fdf4;padding-bottom:10px">📒 রশিদ বহি</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px">
-     <div style="background:#f8fafc;border-radius:10px;padding:11px;text-align:center">
-      <div style="font-size:10.5px;color:#94a3b8;margin-bottom:4px">বহি নম্বর</div>
-      <div style="font-size:20px;font-weight:700;color:#0d5c2e" id="strbookno">১</div>
+     <div style="background:#f0fdf4;border-radius:10px;padding:12px;text-align:center;border:1px solid #bbf7d0">
+      <div style="font-size:10.5px;color:#4a7c59;margin-bottom:4px">বহি নম্বর</div>
+      <div style="font-size:22px;font-weight:700;color:#064e29" id="strbookno">১</div>
      </div>
-     <div style="background:#f8fafc;border-radius:10px;padding:11px;text-align:center">
-      <div style="font-size:10.5px;color:#94a3b8;margin-bottom:4px">রশিদ নম্বর</div>
-      <div style="font-size:20px;font-weight:700;color:#0d5c2e" id="strpage">১</div>
+     <div style="background:#f0fdf4;border-radius:10px;padding:12px;text-align:center;border:1px solid #bbf7d0">
+      <div style="font-size:10.5px;color:#4a7c59;margin-bottom:4px">রশিদ নম্বর</div>
+      <div style="font-size:22px;font-weight:700;color:#064e29" id="strpage">১</div>
      </div>
-     <div style="background:#f8fafc;border-radius:10px;padding:11px;text-align:center">
-      <div style="font-size:10.5px;color:#94a3b8;margin-bottom:4px">মোট পৃষ্ঠা</div>
-      <div style="font-size:20px;font-weight:700;color:#0d5c2e" id="strtotal">১০০</div>
+     <div style="background:#f0fdf4;border-radius:10px;padding:12px;text-align:center;border:1px solid #bbf7d0">
+      <div style="font-size:10.5px;color:#4a7c59;margin-bottom:4px">মোট পৃষ্ঠা</div>
+      <div style="font-size:22px;font-weight:700;color:#064e29" id="strtotal">১০০</div>
      </div>
     </div>
-    <button class="setbtn" style="width:100%;padding:11px" onclick="openReceiptBook()">রশিদ বহি সেটআপ</button>
+    <div onclick="openReceiptBook()" style="background:#f8fafc;border:1px solid #e2e8f0;padding:13px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+     <div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">⚙️</span><span style="font-size:13.5px;font-weight:600;color:#0f172a">রশিদ বহি সেটআপ</span></div>
+     <span style="color:#0a6b38;font-size:14px">›</span>
+    </div>
    </div>
-   <!-- আয়-ব্যয় ক্যাটাগরি -->
-   <div style="background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #e2e8f0;margin-bottom:14px">
-    <div style="font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px">💰 ক্যাটাগরি ব্যবস্থাপনা</div>
+
+   <!-- ══ ক্যাটাগরি ব্যবস্থাপনা ══ -->
+   <div style="background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e8f0e8;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #f0fdf4;padding-bottom:10px">💰 ক্যাটাগরি ব্যবস্থাপনা</div>
     <div style="display:flex;flex-direction:column;gap:8px">
-     <button class="setbtn" style="padding:11px;display:flex;justify-content:space-between;align-items:center" onclick="openCatMgmt('income')"><span>💚 আয়ের ক্যাটাগরি</span><span id="stIncCat" style="font-size:11px;color:#64748b">৬টি</span></button>
-     <button class="setbtn" style="padding:11px;display:flex;justify-content:space-between;align-items:center" onclick="openCatMgmt('expense')"><span>🔴 ব্যয়ের ক্যাটাগরি</span><span id="stExpCat" style="font-size:11px;color:#64748b">১০টি</span></button>
-     <button class="setbtn" style="padding:11px;display:flex;justify-content:space-between;align-items:center" onclick="openCatMgmt('boarding')"><span>🛒 বোর্ডিং ক্যাটাগরি</span><span id="stBdCat" style="font-size:11px;color:#64748b">৬টি</span></button>
+     <div onclick="openCatMgmt('income')" style="background:#f8fafc;border:1px solid #e2e8f0;padding:13px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">💚</span><span style="font-size:13.5px;font-weight:600;color:#0f172a">আয়ের ক্যাটাগরি</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><span id="stIncCat" style="font-size:12px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:6px">৬টি</span><span style="color:#0a6b38">›</span></div>
+     </div>
+     <div onclick="openCatMgmt('expense')" style="background:#f8fafc;border:1px solid #e2e8f0;padding:13px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">🔴</span><span style="font-size:13.5px;font-weight:600;color:#0f172a">ব্যয়ের ক্যাটাগরি</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><span id="stExpCat" style="font-size:12px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:6px">১০টি</span><span style="color:#0a6b38">›</span></div>
+     </div>
+     <div onclick="openCatMgmt('boarding')" style="background:#f8fafc;border:1px solid #e2e8f0;padding:13px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">🛒</span><span style="font-size:13.5px;font-weight:600;color:#0f172a">বোর্ডিং ক্যাটাগরি</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><span id="stBdCat" style="font-size:12px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:6px">৬টি</span><span style="color:#0a6b38">›</span></div>
+     </div>
     </div>
    </div>
-   <!-- Google Sheets -->
-   <div style="background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #e2e8f0;margin-bottom:14px">
-    <div style="font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px">🔗 Google Sheets সংযোগ</div>
-    <div style="background:#f8fafc;border-radius:10px;padding:12px;margin-bottom:10px">
-     <div style="font-size:12px;color:#64748b;margin-bottom:4px">স্ট্যাটাস</div>
-     <div style="font-size:13.5px;font-weight:600" id="stsh">সংযুক্ত নয়</div>
+
+   <!-- ══ Google Sheets সংযোগ ══ -->
+   <div style="background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e8f0e8;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #f0fdf4;padding-bottom:10px">🔗 Google Sheets সংযোগ</div>
+    <div style="background:#f8fafc;border-radius:10px;padding:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between">
+     <div><div style="font-size:11px;color:#94a3b8;margin-bottom:2px">সংযোগ অবস্থা</div><div style="font-size:13.5px;font-weight:700" id="stsh">সংযুক্ত নয়</div></div>
+     <div style="font-size:11px;color:#64748b;text-align:right"><div>সর্বশেষ সিঙ্ক</div><div style="font-weight:600" id="lastSyncTime">কখনো না</div></div>
     </div>
-    <div style="background:#f8fafc;border-radius:10px;padding:12px;margin-bottom:10px">
-     <div style="font-size:12px;color:#64748b;margin-bottom:4px">সর্বশেষ সিঙ্ক</div>
-     <div style="font-size:13.5px;font-weight:600" id="lastSyncTime">কখনো না</div>
-    </div>
-    <div style="display:flex;gap:8px">
-     <button class="setbtn" style="flex:1;padding:10px" onclick="openScriptUrlModal()">🔗 URL সেট করুন</button>
-     <button class="setbtn" style="flex:1;padding:10px" onclick="manualLoad()">🔄 লোড করুন</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+     <div onclick="openScriptUrlModal()" style="background:#f0fdf4;border:1px solid #86efac;padding:12px;border-radius:10px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:#064e29">🔗 URL সেট</div>
+     <div onclick="manualLoad()" style="background:#eff6ff;border:1px solid #93c5fd;padding:12px;border-radius:10px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:#1e40af">🔄 লোড করুন</div>
     </div>
    </div>
-   <!-- ডেটা রিসেট -->
-   <div style="background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid #fee2e2;margin-bottom:14px">
-    <div style="font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #fee2e2;display:flex;align-items:center;gap:8px">🗑️ ডেটা ব্যবস্থাপনা</div>
-    <button class="setbtn dl" style="width:100%;padding:11px" onclick="resetAll()">⚠️ সব ডেটা রিসেট করুন</button>
+
+   <!-- ══ ব্যবহারকারীর তথ্য ══ -->
+   <div style="background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e8f0e8;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #f0fdf4;padding-bottom:10px">👤 আমার প্রোফাইল</div>
+    <div id="myProfileCard" style="background:#f8fafc;border-radius:12px;padding:14px">
+     <div style="font-size:13px;color:#64748b;text-align:center">লগইন করুন প্রোফাইল দেখতে</div>
+    </div>
    </div>
+
+   <!-- ══ ডেটা ব্যবস্থাপনা ══ -->
+   <div style="background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #fee2e2;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #fef2f2;padding-bottom:10px">🗑️ ডেটা ব্যবস্থাপনা</div>
+    <div onclick="resetAll()" style="background:#fff5f5;border:1px solid #fecaca;padding:13px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+     <div><div style="font-size:13.5px;font-weight:600;color:#c53030">⚠️ সব ডেটা রিসেট করুন</div><div style="font-size:11.5px;color:#fc8181">এই কাজ পূর্বাবস্থায় ফেরানো যাবে না</div></div>
+     <span style="color:#c53030;font-size:14px">›</span>
+    </div>
+   </div>
+
   </div>
 
-
-
-  <!-- অভিভাবক পোর্টাল -->
   <div class="pg" id="pg-parent">
    <div style="background:linear-gradient(135deg,#064e29,#0a6b38 60%,#1aba66);border-radius:20px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(6,78,41,.25)">
     <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:28px 28px;pointer-events:none"></div>
@@ -1788,153 +1831,256 @@ function saveHajira(){
 // HIFZ / পড়ার রেকর্ড
 // ════════════════════════════════════════════
 function openAddHf(editId){
-  const opts=S.students.filter(s=>s[15]==='সক্রিয়').map(s=>`<option value="${s[0]}">${s[1]} (${s[0]}) — ${s[7]||''}</option>`).join('');
   const today=new Date().toISOString().split('T')[0];
   const rec=editId?S.hifzRecs.find(r=>r[0]===editId):null;
+  const opts=S.students.filter(s=>s[15]==='সক্রিয়').map(s=>{
+    const divIco=s[7]==='হিফয'||s[7]==='হেফজ'?'📖':s[7]==='নূরানী'||s[7]==='মক্তব'?'📚':s[7]==='কিতাব'?'📕':'📗';
+    return `<option value="${s[0]}">${divIco} ${s[1]} — ${s[7]||''} (${s[0]})</option>`;
+  }).join('');
+
   document.getElementById('modal').innerHTML=`
-  <div class="mh2"><div class="mht">${rec?'✏️ রেকর্ড সম্পাদনা':'📖 আজকের পড়ার রেকর্ড'}</div><button class="mc" onclick="closeM()">✕</button></div>
+  <div class="mh2">
+    <div class="mht">${rec?'✏️ রেকর্ড সম্পাদনা':'📖 আজকের পড়ার রেকর্ড'}</div>
+    <button class="mc" onclick="closeM()">✕</button>
+  </div>
   <div class="mb">
-   <div class="mg2">
-    <div class="fg"><label class="fl">ছাত্র নির্বাচন *</label>
-     <select class="fi" id="hfst" onchange="updateHfForm(this.value)"><option value="">নির্বাচন করুন</option>${opts}</select></div>
-    <div class="fg"><label class="fl">তারিখ *</label><input class="fi" type="date" id="hfdate" value="${rec?rec[13]||today:today}"></div>
-   </div>
-   <!-- বিভাগ-নির্ভর ফর্ম — JS দিয়ে পরিবর্তন হবে -->
-   <div id="hfDivForm">
-    <div style="text-align:center;padding:20px;color:var(--n5);font-size:13px">ছাত্র নির্বাচন করুন</div>
-   </div>
-   <div class="fg" style="margin-top:4px"><label class="fl">মান</label>
-    <select class="fi" id="hfgr">
-     <option ${!rec||rec[10]==='ভালো'?'selected':''}>ভালো</option>
-     <option ${rec&&rec[10]==='খুব ভালো'?'selected':''}>খুব ভালো</option>
-     <option ${rec&&rec[10]==='মোটামুটি'?'selected':''}>মোটামুটি</option>
-     <option ${rec&&rec[10]==='দুর্বল'?'selected':''}>দুর্বল</option>
-    </select>
-   </div>
-   <div class="mg2">
-    <div class="fg"><label class="fl">শিক্ষকের নাম</label><input class="fi" id="hftch" placeholder="শিক্ষক" value="${rec?rec[15]||S.user.name:S.user.name}"></div>
-    <div class="fg"><label class="fl">মন্তব্য</label><input class="fi" id="hfnt" placeholder="মন্তব্য..." value="${rec?rec[11]:''}"></div>
-   </div>
+    <div class="mg2" style="margin-bottom:12px">
+      <div class="fg" style="margin-bottom:0">
+        <label class="fl">ছাত্র নির্বাচন *</label>
+        <select class="fi" id="hfst" onchange="updateHfForm(this.value)">
+          <option value="">— নির্বাচন করুন —</option>${opts}
+        </select>
+      </div>
+      <div class="fg" style="margin-bottom:0">
+        <label class="fl">তারিখ *</label>
+        <input class="fi" type="date" id="hfdate" value="${rec?rec[13]||today:today}">
+      </div>
+    </div>
+    <div id="hfDivForm" style="min-height:60px">
+      <div style="text-align:center;padding:20px;color:var(--n5);font-size:13px;background:var(--n8);border-radius:10px">
+        ↑ উপরে ছাত্র নির্বাচন করুন
+      </div>
+    </div>
+    <div class="mg2" style="margin-top:10px">
+      <div class="fg" style="margin-bottom:0">
+        <label class="fl">মান</label>
+        <select class="fi" id="hfgr">
+          <option ${!rec||rec[10]==='ভালো'?'selected':''}>ভালো</option>
+          <option ${rec&&rec[10]==='খুব ভালো'?'selected':''}>খুব ভালো</option>
+          <option ${rec&&rec[10]==='মোটামুটি'?'selected':''}>মোটামুটি</option>
+          <option ${rec&&rec[10]==='দুর্বল'?'selected':''}>দুর্বল</option>
+        </select>
+      </div>
+      <div class="fg" style="margin-bottom:0">
+        <label class="fl">শিক্ষকের নাম</label>
+        <input class="fi" id="hftch" placeholder="শিক্ষক" value="${rec?rec[15]||S.user.name:S.user.name}">
+      </div>
+    </div>
+    <div class="fg" style="margin-top:10px">
+      <label class="fl">মন্তব্য</label>
+      <input class="fi" id="hfnt" placeholder="শিক্ষকের মন্তব্য..." value="${rec?rec[11]:''}">
+    </div>
   </div>
   <div class="mf">
-   <button class="bs" onclick="closeM()">বাতিল</button>
-   ${rec?`<button class="bs" style="background:#fef2f2;color:#c53030" onclick="delHf('${editId}')">🗑️</button>`:''}
-   <button class="bp" onclick="saveHf('${editId||''}')">✅ সেভ করুন</button>
+    <button class="bs" onclick="closeM()">বাতিল</button>
+    ${rec?`<button class="bs" style="background:#fef2f2;color:#c53030;flex:0" onclick="delHf('${editId}')">🗑️</button>`:''}
+    <button class="bp" onclick="saveHf('${editId||''}')">✅ সেভ করুন</button>
   </div>`;
+
+  openM();
+  // যদি edit mode হয় — ছাত্র set করে form দেখাও
   if(rec){
-    document.getElementById('hfst').value=rec[2];
+    const sel=document.getElementById('hfst');
+    if(sel)sel.value=rec[2];
     updateHfForm(rec[2], rec);
   }
-  openM();
 }
 
 function updateHfForm(sid, existingRec){
-  const s = S.students.find(x=>x[0]===sid);
-  const div = s?s[7]||'':'';
-  const el = document.getElementById('hfDivForm');
-  if(!el) return;
-  const r = existingRec||null;
-
-  if(div==='হিফয' || div==='হেফজ'){
-    // হিফয — পারা + আয়াত
-    el.innerHTML=`
-    <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac;border-radius:10px;padding:12px;margin-bottom:12px">
-     <div style="font-size:12.5px;font-weight:700;color:#166534;margin-bottom:8px">📖 হিফয বিভাগ — পারা ও আয়াত</div>
-     <div class="mg2">
-      <div class="fg" style="margin-bottom:0"><label class="fl">সাবক পারা</label><input class="fi" type="number" id="hfsp" placeholder="১-৩০" min="1" max="30" value="${r?r[6]:''}"></div>
-      <div class="fg" style="margin-bottom:0"><label class="fl">সাবক পরিমাণ</label><input class="fi" id="hfamt" placeholder="যেমন: ৫ আয়াত / ১ পৃষ্ঠা" value="${r?r[12]||'':''}"></div>
-     </div>
-     <div class="mg2" style="margin-top:8px">
-      <div class="fg" style="margin-bottom:0"><label class="fl">আয়াত থেকে</label><input class="fi" id="hfsf" placeholder="আয়াত নং" value="${r?r[7]:''}"></div>
-      <div class="fg" style="margin-bottom:0"><label class="fl">আয়াত পর্যন্ত</label><input class="fi" id="hfst2" placeholder="আয়াত নং" value="${r?r[8]:''}"></div>
-     </div>
-    </div>
-    <div style="background:linear-gradient(135deg,#fff9e6,#fef9c3);border:1px solid #fde047;border-radius:10px;padding:12px;margin-bottom:12px">
-     <div style="font-size:12.5px;font-weight:700;color:#92400e;margin-bottom:8px">🔁 সদর — আগের পড়া যাচাই</div>
-     <div class="mg2">
-      <div class="fg" style="margin-bottom:0"><label class="fl">সদর পারা</label><input class="fi" type="number" id="hfsdp" placeholder="১-৩০" min="1" max="30" value="${r?r[9]:''}"></div>
-      <div class="fg" style="margin-bottom:0"><label class="fl">সদর পরিমাণ</label><input class="fi" id="hfsdamt" placeholder="পরিমাণ" value="${r?r[14]||'':''}"></div>
-     </div>
-    </div>`;
-  } else if(div==='নূরানী' || div==='নূরানি' || div==='মক্তব'){
-    // নূরানী — সাবজেক্ট + পৃষ্ঠা/লেসন
-    el.innerHTML=`
-    <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #93c5fd;border-radius:10px;padding:12px;margin-bottom:12px">
-     <div style="font-size:12.5px;font-weight:700;color:#1e40af;margin-bottom:10px">📚 নূরানী/মক্তব বিভাগ</div>
-     <div class="fg"><label class="fl">সাবজেক্ট / কিতাব</label>
-      <select class="fi" id="hfsubj">
-       ${['কায়দা','আমপারা','কুরআন তেলাওয়াত','নামাজ শিক্ষা','মাসলা-মাসায়েল','দোয়া ও কালেমা','হাদিস','অন্যান্য'].map(s=>`<option ${r&&r[6]===s?'selected':''}>${s}</option>`).join('')}
-      </select>
-     </div>
-     <div class="mg2">
-      <div class="fg" style="margin-bottom:0"><label class="fl">পৃষ্ঠা/লেসন থেকে</label><input class="fi" id="hfsf" placeholder="যেমন: পৃষ্ঠা ১২ / লেসন ৫" value="${r?r[7]:''}"></div>
-      <div class="fg" style="margin-bottom:0"><label class="fl">পৃষ্ঠা/লেসন পর্যন্ত</label><input class="fi" id="hfst2" placeholder="যেমন: পৃষ্ঠা ১৪ / লেসন ৬" value="${r?r[8]:''}"></div>
-     </div>
-     <div class="fg" style="margin-top:8px"><label class="fl">পরিমাণ / বিস্তারিত</label><input class="fi" id="hfamt" placeholder="যেমন: ৩ পৃষ্ঠা, লেসন ৫-৬" value="${r?r[12]||'':''}"></div>
-     <input type="hidden" id="hfsp" value="${r?r[6]:''}">
-     <input type="hidden" id="hfsdp" value="${r?r[9]:''}">
-     <input type="hidden" id="hfsdamt" value="${r?r[14]||'':''}">
-    </div>`;
-  } else if(div==='কিতাব'){
-    // কিতাব — সাবজেক্ট + পৃষ্ঠা
-    el.innerHTML=`
-    <div style="background:linear-gradient(135deg,#fdf4ff,#fae8ff);border:1px solid #d8b4fe;border-radius:10px;padding:12px;margin-bottom:12px">
-     <div style="font-size:12.5px;font-weight:700;color:#6b21a8;margin-bottom:10px">📕 কিতাব বিভাগ</div>
-     <div class="fg"><label class="fl">সাবজেক্ট / কিতাবের নাম</label><input class="fi" id="hfsubj" placeholder="যেমন: মিযান, কাফিয়া, হেদায়া..." value="${r?r[6]:''}"></div>
-     <div class="mg2">
-      <div class="fg" style="margin-bottom:0"><label class="fl">পৃষ্ঠা থেকে</label><input class="fi" id="hfsf" placeholder="পৃষ্ঠা নং" value="${r?r[7]:''}"></div>
-      <div class="fg" style="margin-bottom:0"><label class="fl">পৃষ্ঠা পর্যন্ত</label><input class="fi" id="hfst2" placeholder="পৃষ্ঠা নং" value="${r?r[8]:''}"></div>
-     </div>
-     <div class="fg" style="margin-top:8px"><label class="fl">পরিমাণ / বিস্তারিত</label><input class="fi" id="hfamt" placeholder="যেমন: ৫ পৃষ্ঠা, মাসআলা ৩-৮" value="${r?r[12]||'':''}"></div>
-     <input type="hidden" id="hfsp" value="${r?r[6]:''}">
-     <input type="hidden" id="hfsdp" value="${r?r[9]:''}">
-     <input type="hidden" id="hfsdamt" value="${r?r[14]||'':''}">
-    </div>`;
-  } else if(div==='নাজেরা'){
-    // নাজেরা — পারা + পৃষ্ঠা
-    el.innerHTML=`
-    <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac;border-radius:10px;padding:12px;margin-bottom:12px">
-     <div style="font-size:12.5px;font-weight:700;color:#166534;margin-bottom:10px">📖 নাজেরা বিভাগ</div>
-     <div class="mg2">
-      <div class="fg" style="margin-bottom:0"><label class="fl">পারা নং</label><input class="fi" type="number" id="hfsp" placeholder="১-৩০" min="1" max="30" value="${r?r[6]:''}"></div>
-      <div class="fg" style="margin-bottom:0"><label class="fl">পৃষ্ঠা থেকে</label><input class="fi" id="hfsf" placeholder="পৃষ্ঠা নং" value="${r?r[7]:''}"></div>
-     </div>
-     <div class="mg2" style="margin-top:8px">
-      <div class="fg" style="margin-bottom:0"><label class="fl">পৃষ্ঠা পর্যন্ত</label><input class="fi" id="hfst2" placeholder="পৃষ্ঠা নং" value="${r?r[8]:''}"></div>
-      <div class="fg" style="margin-bottom:0"><label class="fl">পরিমাণ</label><input class="fi" id="hfamt" placeholder="যেমন: ৩ পৃষ্ঠা" value="${r?r[12]||'':''}"></div>
-     </div>
-     <input type="hidden" id="hfsubj" value="নাজেরা">
-     <input type="hidden" id="hfsdp" value="${r?r[9]:''}">
-     <input type="hidden" id="hfsdamt" value="${r?r[14]||'':''}">
-    </div>`;
-  } else {
-    // General / other divisions
-    el.innerHTML=`
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:12px">
-     <div style="font-size:12.5px;font-weight:700;color:#374151;margin-bottom:10px">📚 পড়ার রেকর্ড ${div?'— '+div:''}</div>
-     <div class="fg"><label class="fl">বিষয় / কিতাব</label><input class="fi" id="hfsubj" placeholder="বিষয়ের নাম..." value="${r?r[6]:''}"></div>
-     <div class="mg2">
-      <div class="fg" style="margin-bottom:0"><label class="fl">পৃষ্ঠা/লেসন থেকে</label><input class="fi" id="hfsf" placeholder="" value="${r?r[7]:''}"></div>
-      <div class="fg" style="margin-bottom:0"><label class="fl">পৃষ্ঠা/লেসন পর্যন্ত</label><input class="fi" id="hfst2" placeholder="" value="${r?r[8]:''}"></div>
-     </div>
-     <div class="fg" style="margin-top:8px"><label class="fl">পরিমাণ / বিস্তারিত</label><input class="fi" id="hfamt" placeholder="" value="${r?r[12]||'':''}"></div>
-     <input type="hidden" id="hfsp" value="${r?r[6]:''}">
-     <input type="hidden" id="hfsdp" value="${r?r[9]:''}">
-     <input type="hidden" id="hfsdamt" value="${r?r[14]||'':''}">
-    </div>`;
+  const el=document.getElementById('hfDivForm');
+  if(!el)return;
+  if(!sid){
+    el.innerHTML='<div style="text-align:center;padding:20px;color:var(--n5);font-size:13px;background:var(--n8);border-radius:10px">↑ উপরে ছাত্র নির্বাচন করুন</div>';
+    return;
   }
-  // Show division badge
-  if(div && s){
-    const divColors={'হিফয':'#166534','হেফজ':'#166534','নূরানী':'#1e40af','নূরানি':'#1e40af','মক্তব':'#1e40af','কিতাব':'#6b21a8','নাজেরা':'#065f46'};
-    const divBgs={'হিফয':'#dcfce7','হেফজ':'#dcfce7','নূরানী':'#dbeafe','নূরানি':'#dbeafe','মক্তব':'#dbeafe','কিতাব':'#fae8ff','নাজেরা':'#d1fae5'};
-    const existing=document.getElementById('hfDivBadge');
-    if(!existing){
-      const badge=document.createElement('div');
-      badge.id='hfDivBadge';
-      badge.style.cssText=`margin-bottom:10px;display:flex;align-items:center;gap:8px;padding:8px 12px;background:${divBgs[div]||'#f1f5f9'};border-radius:8px`;
-      badge.innerHTML=`<span style="font-size:18px">${div==='হিফয'||div==='হেফজ'?'📖':div==='নূরানী'||div==='মক্তব'?'📚':div==='কিতাব'?'📕':'📗'}</span><div><div style="font-size:13px;font-weight:700;color:${divColors[div]||'#374151'}">${s[1]}</div><div style="font-size:11.5px;color:#64748b">${div} বিভাগ · ${s[8]||''}</div></div>`;
-      el.parentNode.insertBefore(badge, el);
-    }
+  const s=S.students.find(x=>x[0]===sid);
+  if(!s)return;
+  const div=s[7]||'';
+  const r=existingRec||null;
+
+  // ══ বিভাগ ব্যাজ ══
+  const divColors={'হিফয':'#064e29','হেফজ':'#064e29','নূরানী':'#1e40af','নূরানি':'#1e40af','মক্তব':'#1e40af','নাজেরা':'#065f46','কিতাব':'#6b21a8'};
+  const divBgs={'হিফয':'#dcfce7','হেফজ':'#dcfce7','নূরানী':'#dbeafe','নূরানি':'#dbeafe','মক্তব':'#dbeafe','নাজেরা':'#d1fae5','কিতাব':'#fae8ff'};
+  const divIco={'হিফয':'📖','হেফজ':'📖','নূরানী':'📚','নূরানি':'📚','মক্তব':'📚','নাজেরা':'📗','কিতাব':'📕'};
+  const clr=divColors[div]||'#374151';
+  const bg=divBgs[div]||'#f1f5f9';
+  const ico=divIco[div]||'📘';
+
+  const badge=`<div style="background:${bg};border-radius:10px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px">
+    <span style="font-size:22px">${ico}</span>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:${clr}">${s[1]}</div>
+      <div style="font-size:11.5px;color:#64748b">${div} বিভাগ · ${s[8]||''} · ${s[0]}</div>
+    </div>
+  </div>`;
+
+  // ══ হিফয বিভাগ ══
+  if(div==='হিফয'||div==='হেফজ'){
+    el.innerHTML=badge+`
+    <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-size:12px;font-weight:700;color:#064e29;margin-bottom:10px">📖 সাবক — আজকের নতুন পড়া</div>
+      <div class="mg2">
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পারা নং (১-৩০)</label>
+          <input class="fi" type="number" id="hfsp" placeholder="যেমন: ৫" min="1" max="30" value="${r?r[6]:''}">
+        </div>
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পরিমাণ</label>
+          <input class="fi" id="hfamt" placeholder="যেমন: ১ পৃষ্ঠা, ৫ আয়াত" value="${r?r[12]||'':''}">
+        </div>
+      </div>
+      <div class="mg2">
+        <div class="fg" style="margin-bottom:0">
+          <label class="fl">আয়াত থেকে</label>
+          <input class="fi" id="hfsf" placeholder="নং" value="${r?r[7]:''}">
+        </div>
+        <div class="fg" style="margin-bottom:0">
+          <label class="fl">আয়াত পর্যন্ত</label>
+          <input class="fi" id="hfst2" placeholder="নং" value="${r?r[8]:''}">
+        </div>
+      </div>
+    </div>
+    <div style="background:#fff9e6;border:1px solid #fde047;border-radius:12px;padding:14px">
+      <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:10px">🔁 সদর — আগের পড়া যাচাই</div>
+      <div class="mg2">
+        <div class="fg" style="margin-bottom:0">
+          <label class="fl">পারা নং</label>
+          <input class="fi" type="number" id="hfsdp" placeholder="১-৩০" min="1" max="30" value="${r?r[9]:''}">
+        </div>
+        <div class="fg" style="margin-bottom:0">
+          <label class="fl">পরিমাণ</label>
+          <input class="fi" id="hfsdamt" placeholder="যেমন: ৩ পৃষ্ঠা" value="${r?r[14]||'':''}">
+        </div>
+      </div>
+    </div>
+    <input type="hidden" id="hfsubj" value="হিফয">`;
+
+  // ══ নাজেরা বিভাগ ══
+  }else if(div==='নাজেরা'){
+    el.innerHTML=badge+`
+    <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:14px">
+      <div style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:10px">📗 নাজেরা পড়ার রেকর্ড</div>
+      <div class="mg2">
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পারা নং</label>
+          <input class="fi" type="number" id="hfsp" placeholder="১-৩০" min="1" max="30" value="${r?r[6]:''}">
+        </div>
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পরিমাণ</label>
+          <input class="fi" id="hfamt" placeholder="যেমন: ২ পৃষ্ঠা" value="${r?r[12]||'':''}">
+        </div>
+      </div>
+      <div class="mg2">
+        <div class="fg" style="margin-bottom:0">
+          <label class="fl">পৃষ্ঠা থেকে</label>
+          <input class="fi" id="hfsf" placeholder="পৃষ্ঠা নং" value="${r?r[7]:''}">
+        </div>
+        <div class="fg" style="margin-bottom:0">
+          <label class="fl">পৃষ্ঠা পর্যন্ত</label>
+          <input class="fi" id="hfst2" placeholder="পৃষ্ঠা নং" value="${r?r[8]:''}">
+        </div>
+      </div>
+    </div>
+    <input type="hidden" id="hfsubj" value="নাজেরা">
+    <input type="hidden" id="hfsdp" value="${r?r[9]:''}">
+    <input type="hidden" id="hfsdamt" value="${r?r[14]||'':''}">`;
+
+  // ══ নূরানী / মক্তব বিভাগ ══
+  }else if(div==='নূরানী'||div==='নূরানি'||div==='মক্তব'){
+    const subjList=['কায়দা','আমপারা','কুরআন তেলাওয়াত','নামাজ শিক্ষা','মাসলা-মাসায়েল','দোয়া ও কালেমা','হাদিস','অন্যান্য'];
+    el.innerHTML=badge+`
+    <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:14px">
+      <div style="font-size:12px;font-weight:700;color:#1e40af;margin-bottom:10px">📚 নূরানী/মক্তব পড়ার রেকর্ড</div>
+      <div class="fg">
+        <label class="fl">বিষয় / কিতাব *</label>
+        <select class="fi" id="hfsubj">
+          ${subjList.map(s=>`<option ${r&&r[6]===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </div>
+      <div class="mg2">
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পৃষ্ঠা / লেসন থেকে</label>
+          <input class="fi" id="hfsf" placeholder="যেমন: পৃষ্ঠা ১২ বা লেসন ৫" value="${r?r[7]:''}">
+        </div>
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পৃষ্ঠা / লেসন পর্যন্ত</label>
+          <input class="fi" id="hfst2" placeholder="যেমন: পৃষ্ঠা ১৫ বা লেসন ৭" value="${r?r[8]:''}">
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:0">
+        <label class="fl">পরিমাণ / বিস্তারিত</label>
+        <input class="fi" id="hfamt" placeholder="যেমন: ৩ পৃষ্ঠা, লেসন ৫-৭" value="${r?r[12]||'':''}">
+      </div>
+    </div>
+    <input type="hidden" id="hfsp" value="">
+    <input type="hidden" id="hfsdp" value="${r?r[9]:''}">
+    <input type="hidden" id="hfsdamt" value="${r?r[14]||'':''}">`;
+
+  // ══ কিতাব বিভাগ ══
+  }else if(div==='কিতাব'){
+    el.innerHTML=badge+`
+    <div style="background:#fdf4ff;border:1px solid #d8b4fe;border-radius:12px;padding:14px">
+      <div style="font-size:12px;font-weight:700;color:#6b21a8;margin-bottom:10px">📕 কিতাব বিভাগ পড়ার রেকর্ড</div>
+      <div class="fg">
+        <label class="fl">কিতাবের নাম *</label>
+        <input class="fi" id="hfsubj" placeholder="যেমন: মিযান, কাফিয়া, হেদায়া, মিশকাত..." value="${r?r[6]:''}">
+      </div>
+      <div class="mg2">
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পৃষ্ঠা থেকে</label>
+          <input class="fi" id="hfsf" placeholder="পৃষ্ঠা নং" value="${r?r[7]:''}">
+        </div>
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পৃষ্ঠা পর্যন্ত</label>
+          <input class="fi" id="hfst2" placeholder="পৃষ্ঠা নং" value="${r?r[8]:''}">
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:0">
+        <label class="fl">পরিমাণ / বিস্তারিত</label>
+        <input class="fi" id="hfamt" placeholder="যেমন: ৫ পৃষ্ঠা, মাসআলা ৩-৮" value="${r?r[12]||'':''}">
+      </div>
+    </div>
+    <input type="hidden" id="hfsp" value="">
+    <input type="hidden" id="hfsdp" value="${r?r[9]:''}">
+    <input type="hidden" id="hfsdamt" value="${r?r[14]||'':''}">`;
+
+  // ══ অন্যান্য বিভাগ ══
+  }else{
+    el.innerHTML=badge+`
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px">
+      <div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:10px">📘 পড়ার রেকর্ড ${div?'— '+div:''}</div>
+      <div class="fg">
+        <label class="fl">বিষয় / কিতাব</label>
+        <input class="fi" id="hfsubj" placeholder="বিষয়ের নাম..." value="${r?r[6]:''}">
+      </div>
+      <div class="mg2">
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পৃষ্ঠা / লেসন থেকে</label>
+          <input class="fi" id="hfsf" placeholder="" value="${r?r[7]:''}">
+        </div>
+        <div class="fg" style="margin-bottom:8px">
+          <label class="fl">পৃষ্ঠা / লেসন পর্যন্ত</label>
+          <input class="fi" id="hfst2" placeholder="" value="${r?r[8]:''}">
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:0">
+        <label class="fl">পরিমাণ</label>
+        <input class="fi" id="hfamt" placeholder="" value="${r?r[12]||'':''}">
+      </div>
+    </div>
+    <input type="hidden" id="hfsp" value="${r?r[6]:''}">
+    <input type="hidden" id="hfsdp" value="${r?r[9]:''}">
+    <input type="hidden" id="hfsdamt" value="${r?r[14]||'':''}">`;
   }
 }
 
@@ -1984,6 +2130,61 @@ function filHf(){
   rHfList(stds);
 }
 function rHf(){rfHfOpts();filHf();}
+
+function hfTab(tab){
+  const sv=document.getElementById('hfStudentView');
+  const dv=document.getElementById('hfDateView');
+  if(sv)sv.style.display=tab==='student'?'block':'none';
+  if(dv)dv.style.display=tab==='date'?'block':'none';
+  document.querySelectorAll('#pg-hifz .tabs .tab').forEach((t,i)=>{
+    t.classList.toggle('on',['student','date'][i]===tab);
+  });
+  if(tab==='date'){
+    const fd=document.getElementById('hfFilterDate');
+    if(fd&&!fd.value)fd.value=new Date().toISOString().split('T')[0];
+    rHfByDate();
+  }
+}
+
+function rHfByDate(){
+  const el=document.getElementById('hfDateList');if(!el)return;
+  const filterDate=document.getElementById('hfFilterDate')?.value||'';
+  const filterDiv=document.getElementById('hfFilterDiv')?.value||'';
+  const recs=S.hifzRecs.filter(r=>{
+    const s=S.students.find(x=>x[0]===r[2]);
+    return(!filterDate||r[13]===filterDate)&&(!filterDiv||s?.[7]===filterDiv);
+  }).sort((a,b)=>(b[13]||b[1]).localeCompare(a[13]||a[1]));
+  if(!recs.length){
+    el.innerHTML='<div class="em"><div class="emico">📅</div><p>'+(filterDate?'এই তারিখে কোনো রেকর্ড নেই':'তারিখ নির্বাচন করুন')+'</p></div>';
+    return;
+  }
+  el.innerHTML=recs.map(r=>{
+    const s=S.students.find(x=>x[0]===r[2]);
+    const div=r[4]||'';
+    const isH=div==='হিফয'||div==='হেফজ';
+    const sLine=isH?`পারা ${r[6]}${r[7]?', আয়াত '+r[7]+(r[8]?'-'+r[8]:''):''}`:
+                `${r[6]||'—'}${r[7]?' · '+r[7]+(r[8]?'-'+r[8]:''):''}`;
+    return `<div style="background:#fff;border:1px solid var(--n7);border-radius:var(--r3);padding:14px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="font-size:28px">${s&&s[13]?`<img src="${s[13]}" style="width:36px;height:36px;border-radius:50%;object-fit:cover">`:(s&&s[2]==='ছাত্রী'?'👧':'👦')}</div>
+        <div style="flex:1">
+          <div style="font-size:13.5px;font-weight:700;color:var(--n1)">${r[3]||'—'}</div>
+          <div style="font-size:11.5px;color:var(--p1)">${r[2]} · ${r[4]||''} · ${r[5]||''}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px">
+          <span style="font-size:11px;padding:2px 8px;border-radius:8px;font-weight:600;background:${r[10]==='খুব ভালো'?'#dcfce7':r[10]==='দুর্বল'?'#fef2f2':'#fdf6e3'};color:${r[10]==='খুব ভালো'?'#166534':r[10]==='দুর্বল'?'#c53030':'#92400e'}">${r[10]}</span>
+          <button class="tact e" style="padding:3px 8px;font-size:11px" onclick="openAddHf('${r[0]}')">✏️</button>
+        </div>
+      </div>
+      <div style="background:var(--n8);border-radius:var(--r1);padding:9px;font-size:12.5px">
+        <span style="font-weight:600;color:var(--p1)">${isH?'📖 সাবক':'📚 পড়া'}:</span> ${sLine}
+        ${r[12]?` <span style="color:var(--n4)">(${r[12]})</span>`:''}
+      </div>
+      ${r[11]?`<div style="margin-top:7px;font-size:12px;color:var(--n3)">💬 ${r[11]}</div>`:''}
+      ${r[15]?`<div style="margin-top:3px;font-size:11px;color:var(--n5)">শিক্ষক: ${r[15]}</div>`:''}
+    </div>`;
+  }).join('');
+}
 function rHfList(stds){
   const el=document.getElementById('hflist');if(!el)return;
   if(!stds.length){el.innerHTML='<div class="em"><div class="emico">📖</div><h3>কোনো ছাত্র নেই</h3></div>';return;}
@@ -2308,12 +2509,20 @@ function doPr(type){
 // ════════════════════════════════════════════
 function rSet(){
   const g=e=>document.getElementById(e);
-  if(g('stnm'))g('stnm').textContent=S.cfg.name;
-  if(g('stphone'))g('stphone').textContent=S.cfg.phone||'সেট করা নেই';
-  if(g('stemail'))g('stemail').textContent=S.cfg.email||'সেট করা নেই';
-  if(g('staddress'))g('staddress').textContent=S.cfg.address||'সেট করা নেই';
-  if(g('stpx'))g('stpx').textContent=S.cfg.pfx||'MQ';
-  if(g('styr'))g('styr').textContent=S.cfg.yr||'2026';
+  // নতুন settings IDs
+  const setTxt=(id,val)=>{const el=g(id);if(el)el.textContent=val;};
+  setTxt('stnm', S.cfg.name||'সেট করা নেই');
+  setTxt('st-nm', S.cfg.name||'সেট করা নেই');
+  setTxt('stphone', S.cfg.phone||'সেট করা নেই');
+  setTxt('st-phone', S.cfg.phone||'সেট করা নেই');
+  setTxt('stemail', S.cfg.email||'সেট করা নেই');
+  setTxt('st-email', S.cfg.email||'সেট করা নেই');
+  setTxt('staddress', S.cfg.address||'সেট করা নেই');
+  setTxt('st-address', S.cfg.address||'সেট করা নেই');
+  setTxt('stpx', S.cfg.pfx||'MQ');
+  setTxt('st-pfx', S.cfg.pfx||'MQ');
+  setTxt('styr', S.cfg.yr||'2026');
+  setTxt('st-yr', S.cfg.yr||'2026');
   if(g('stsh'))g('stsh').textContent=S.cfg.scriptUrl?'✅ সংযুক্ত আছে':'সংযুক্ত নয়';
   if(g('lastSyncTime'))g('lastSyncTime').textContent=S.lastSync||'কখনো না';
   const r=S.cfg.receipt||{};
@@ -2324,7 +2533,27 @@ function rSet(){
   if(g('stExpCat'))g('stExpCat').textContent=(S.cfg.expenseCategories?.length||10)+'টি';
   if(g('stBdCat'))g('stBdCat').textContent=(S.cfg.boardingCategories?.length||6)+'টি';
   // Madrasa logo
-  if(S.cfg.logo){const lp=document.getElementById('madrasaLogoPreview');if(lp)lp.innerHTML=`<img src="${S.cfg.logo}" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`;}
+  if(S.cfg.logo){
+    const lp=document.getElementById('madrasaLogoPreview');
+    if(lp)lp.innerHTML=`<img src="${S.cfg.logo}" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`;
+    const sbic=document.getElementById('sbic');
+    if(sbic)sbic.innerHTML=`<img src="${S.cfg.logo}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`;
+  }
+  // Profile card
+  const pc=g('myProfileCard');
+  if(pc&&S.user){
+    const prof=S.user;
+    pc.innerHTML=`<div style="display:flex;align-items:center;gap:12px">
+      <div style="width:50px;height:50px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--p1),var(--p3));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">
+        ${prof.photo?`<img src="${prof.photo}" style="width:100%;height:100%;object-fit:cover">`:prof.name?.charAt(0)||'?'}
+      </div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:700;color:#0f172a">${prof.name||'—'}</div>
+        <div style="font-size:12px;color:#64748b;margin-top:2px">${prof.phone||''}</div>
+        <div style="font-size:11px;color:#0a6b38;margin-top:2px;font-weight:600">${prof.role||S.role||''}</div>
+      </div>
+    </div>`;
+  }
 }
 function previewMadrasaLogo(inp){
   const f=inp.files[0];if(!f)return;
@@ -2345,7 +2574,11 @@ function saveSet(key){
   const mp={nm:'name',pfx:'pfx',yr:'yr',phone:'phone',email:'email',address:'address',px:'pfx'};
   const cfgKey=mp[key]||key;
   S.cfg[cfgKey]=val;
-  if(key==='nm'||key==='name'){const sb=document.getElementById('sbname');if(sb)sb.textContent=val;const lc=document.getElementById('lcname');if(lc)lc.textContent=val;}
+  if(key==='nm'||key==='name'){
+    const sb=document.getElementById('sbname');if(sb)sb.textContent=val;
+    const lc=document.getElementById('lcname');if(lc)lc.textContent=val;
+    setTxt('stnm',val);setTxt('st-nm',val);
+  }
   saveL();closeM();rSet();toast('✅ সেটিং সেভ!','ok');
 }
 function openSet(key){
@@ -2459,7 +2692,11 @@ function rParent(){
 function openM(){document.getElementById('ov').classList.add('on');}
 function closeM(){document.getElementById('ov').classList.remove('on');}
 function closeOv(e){if(e.target===document.getElementById('ov'))closeM();}
-function toggleSb(){document.getElementById('sb').classList.toggle('on');document.getElementById('sbo').classList.toggle('on');}
+function toggleSb(){
+  if(window.innerWidth>=1024){return;} // desktop-এ sidebar সবসময় open
+  document.getElementById('sb').classList.toggle('on');
+  document.getElementById('sbo').classList.toggle('on');
+}
 function closeSb(){document.getElementById('sb').classList.remove('on');document.getElementById('sbo').classList.remove('on');}
 function toast(msg,type=''){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type+' show';setTimeout(()=>t.classList.remove('show'),3200);}
 function addAct(txt,color){const l=document.getElementById('acl');if(!l)return;const now=new Date();const t=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');const li=document.createElement('li');li.className='aci';li.innerHTML=`<div class="acd ${color}"></div><div><div class="act">${txt}</div><div class="acti">${t}</div></div>`;l.prepend(li);if(l.children.length>12)l.removeChild(l.lastChild);}
